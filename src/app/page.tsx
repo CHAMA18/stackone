@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { HeroParticles } from "@/components/hero-particles";
 import { MouseGradient } from "@/components/mouse-gradient";
 import { PremiumCursor } from "@/components/premium-cursor";
@@ -204,6 +205,22 @@ const FOOTER_LINKS_COLUMNS = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
   return (
     <div className="relative min-h-screen flex flex-col">
       <AuroraBackground />
@@ -266,7 +283,49 @@ export default function Home() {
             </a>
             <a
               href="mailto:hello@thestackone.com"
-              className="inline-flex items-center justify-center btn-primary text-on-primary px-4 md:px-7 py-2 md:py-2.5 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold relative z-10"
+              className="hidden sm:inline-flex items-center justify-center btn-primary text-on-primary px-4 md:px-7 py-2 md:py-2.5 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold relative z-10"
+            >
+              <span className="relative z-10">Start a project</span>
+            </a>
+            <button
+              type="button"
+              aria-controls="mobile-menu"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.14] text-on-surface/70 hover:text-on-surface hover:border-black/25 transition-colors duration-300"
+            >
+              <span className="material-symbols-outlined text-[18px]">
+                {menuOpen ? "close" : "menu"}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        <div
+          id="mobile-menu"
+          className={`md:hidden overflow-hidden border-t border-black/[0.06] bg-surface-container-lowest/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out ${
+            menuOpen
+              ? "max-h-[420px] opacity-100"
+              : "max-h-0 opacity-0 pointer-events-none"
+          }`}
+        >
+          <div className="flex flex-col px-4 py-4">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-black/[0.06] py-3.5 text-[11px] uppercase tracking-[0.2em] font-medium text-on-surface/70 hover:text-on-surface transition-colors duration-300"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="mailto:hello@thestackone.com"
+              onClick={() => setMenuOpen(false)}
+              className="mt-5 inline-flex items-center justify-center btn-primary text-on-primary px-5 py-3 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold"
             >
               <span className="relative z-10">Start a project</span>
             </a>
