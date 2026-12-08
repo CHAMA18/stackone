@@ -13,7 +13,6 @@ import { Testimonials } from "@/components/testimonials";
 import { TextReveal } from "@/components/text-reveal";
 import { ParallaxImage } from "@/components/parallax-image";
 import { SpotlightCard } from "@/components/spotlight-card";
-import Link from "next/link";
 import { AuroraBackground } from "@/components/aurora-background";
 
 const NAV_LINKS = [
@@ -215,13 +214,13 @@ export default function Home() {
       <ScrollProgress />
 
       {/* ====== NAVIGATION ====== */}
-      <nav className="fixed top-0 w-full z-50 nav-blur bg-surface/60 border-b border-white/[0.03] transition-all duration-500">
+      <nav className="fixed top-0 w-full z-50 nav-blur bg-surface/60 border-b border-black/[0.03] transition-all duration-500">
         <div className="flex justify-between items-center px-4 sm:px-6 md:px-20 h-20 w-full max-w-[1440px] mx-auto">
           <a
             className="text-xl md:text-2xl font-bold tracking-[-0.03em] text-on-surface flex items-center gap-3 group"
             href="#"
           >
-            <div className="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center shadow-sm ring-1 ring-white/[0.08] group-hover:ring-primary/25 transition-all duration-300">
+            <div className="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center shadow-sm ring-1 ring-black/[0.08] group-hover:ring-primary/25 transition-all duration-300">
               <img
                 alt="StackOne Solutions Logo"
                 className="w-full h-full object-cover"
@@ -238,7 +237,7 @@ export default function Home() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                className="text-on-surface-variant/60 hover:text-on-surface transition-colors duration-300 uppercase tracking-[0.2em] text-[10px] font-medium relative group"
+                className="text-on-surface-variant/75 hover:text-on-surface transition-colors duration-300 uppercase tracking-[0.2em] text-[10px] font-medium relative group"
                 href={link.href}
               >
                 {link.label}
@@ -247,30 +246,30 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Auth buttons - visible on ALL screen sizes */}
+          {/* Contact + primary action */}
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
             {/* Desktop-only availability badge */}
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.05] bg-white/[0.02]">
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/[0.05] bg-black/[0.02]">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
               </span>
-              <span className="text-[9px] text-on-surface-variant/40 uppercase tracking-[0.1em] font-medium">
+              <span className="text-[9px] text-on-surface-variant/60 uppercase tracking-[0.1em] font-medium">
                 Available
               </span>
             </div>
-            <Link
-              href="/auth/signin"
-              className="text-on-surface-variant/50 hover:text-on-surface transition-colors duration-300 text-[10px] md:text-[10px] uppercase tracking-[0.15em] font-medium"
+            <a
+              href="mailto:hello@thestackone.com"
+              className="text-on-surface-variant/75 hover:text-on-surface transition-colors duration-300 text-[10px] uppercase tracking-[0.15em] font-medium hidden sm:inline"
             >
-              Sign In
-            </Link>
-            <Link
-              href="/auth/register"
-              className="inline-flex items-center justify-center btn-primary text-white px-4 md:px-7 py-2 md:py-2.5 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold relative z-10"
+              Contact
+            </a>
+            <a
+              href="mailto:hello@thestackone.com"
+              className="inline-flex items-center justify-center btn-primary text-on-primary px-4 md:px-7 py-2 md:py-2.5 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold relative z-10"
             >
-              <span className="relative z-10">Get Started</span>
-            </Link>
+              <span className="relative z-10">Start a project</span>
+            </a>
           </div>
         </div>
       </nav>
@@ -315,7 +314,7 @@ export default function Home() {
 
               {/* Subtitle */}
               <div className="animate-slide-up-fade delay-200">
-                <p className="text-lg md:text-xl text-on-surface-variant/60 max-w-2xl mx-auto font-light leading-relaxed">
+                <p className="text-lg md:text-xl text-on-surface-variant/75 max-w-2xl mx-auto font-light leading-relaxed">
                   We build digital products for the world&apos;s most ambitious
                   brands. Transforming complex challenges into elegant,
                   high-performance solutions through precision engineering and
@@ -325,25 +324,25 @@ export default function Home() {
 
               {/* CTA buttons */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-slide-up-fade delay-300">
-                <Link
-                  className="w-full sm:w-auto inline-flex items-center justify-center btn-primary text-white px-12 py-4 rounded-xl hover:scale-[1.02] transition-all duration-400 ease-out uppercase tracking-[0.2em] text-[11px] font-bold relative z-10"
-                  href="/auth/register"
+                <a
+                  className="w-full sm:w-auto inline-flex items-center justify-center btn-primary text-on-primary px-12 py-4 rounded-xl hover:scale-[1.02] transition-all duration-400 ease-out uppercase tracking-[0.2em] text-[11px] font-bold relative z-10"
+                  href="mailto:hello@thestackone.com"
                 >
-                  <span className="relative z-10">Get Started</span>
-                </Link>
-                <Link
+                  <span className="relative z-10">Start a project</span>
+                </a>
+                <a
                   className="w-full sm:w-auto inline-flex items-center justify-center btn-secondary px-12 py-4 rounded-xl transition-all duration-400 ease-out uppercase tracking-[0.2em] text-[11px] text-on-surface/70 font-medium"
-                  href="/auth/signin"
+                  href="#ventures"
                 >
-                  Sign In
-                </Link>
+                  View our work
+                </a>
               </div>
             </div>
           </div>
 
           {/* Scroll indicator */}
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in delay-500">
-            <span className="text-on-surface-variant/20 text-[10px] uppercase tracking-[0.3em] font-medium">
+            <span className="text-on-surface-variant/45 text-[10px] uppercase tracking-[0.3em] font-medium">
               Scroll
             </span>
             <div className="w-[1px] h-10 bg-gradient-to-b from-on-surface-variant/20 to-transparent" />
@@ -359,7 +358,7 @@ export default function Home() {
                 {STATS.map((stat, i) => (
                   <div
                     key={stat.label}
-                    className={`text-center ${i < STATS.length - 1 ? "md:border-r md:border-white/[0.04]" : ""}`}
+                    className={`text-center ${i < STATS.length - 1 ? "md:border-r md:border-black/[0.04]" : ""}`}
                   >
                     <div className="text-3xl md:text-4xl font-bold text-gradient-subtle tracking-tight mb-2">
                       <AnimatedCounter
@@ -369,7 +368,7 @@ export default function Home() {
                         decimals={stat.value % 1 !== 0 ? 1 : 0}
                       />
                     </div>
-                    <div className="text-[10px] text-on-surface-variant/35 uppercase tracking-[0.15em] font-medium">
+                    <div className="text-[10px] text-on-surface-variant/55 uppercase tracking-[0.15em] font-medium">
                       {stat.label}
                     </div>
                   </div>
@@ -395,9 +394,9 @@ export default function Home() {
             <ScrollReveal>
               <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
-                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/[0.05] bg-white/[0.02] mb-6">
+                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.05] bg-black/[0.02] mb-6">
                     <span className="material-symbols-outlined text-[12px] text-primary/50">work</span>
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/40 font-medium">
+                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-medium">
                       Recent Work
                     </span>
                   </div>
@@ -407,7 +406,7 @@ export default function Home() {
                     <span className="text-gradient-subtle">Ventures</span>
                   </h2>
                 </div>
-                <p className="text-base text-on-surface-variant/50 max-w-sm font-light leading-relaxed">
+                <p className="text-base text-on-surface-variant/70 max-w-sm font-light leading-relaxed">
                   A curated selection of our most ambitious engineering and
                   design challenges — each pushing the boundaries of what&apos;s possible.
                 </p>
@@ -423,13 +422,13 @@ export default function Home() {
                   distance={40}
                 >
                   <div className={`group cursor-pointer ${venture.offset ? "md:mt-16" : ""}`}>
-                    <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-surface-container-high via-surface/80 to-surface-container-high relative mb-8 ring-1 ring-white/[0.04] flex items-center justify-center">
+                    <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-surface-container-high via-surface/80 to-surface-container-high relative mb-8 ring-1 ring-black/[0.04] flex items-center justify-center">
                       {/* Ambient glow behind logo */}
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-[60%] h-[60%] rounded-full bg-primary/[0.07] blur-[80px] group-hover:bg-primary/[0.12] transition-all duration-700" />
                       </div>
                       {/* Logo as main feature */}
-                      <div className="relative z-10 w-[45%] max-w-[200px] aspect-square rounded-2xl overflow-hidden bg-surface/40 backdrop-blur-sm border border-white/[0.06] shadow-2xl shadow-black/30 flex items-center justify-center p-4 group-hover:scale-105 group-hover:border-white/[0.12] transition-all duration-500">
+                      <div className="relative z-10 w-[45%] max-w-[200px] aspect-square rounded-2xl overflow-hidden bg-surface/40 backdrop-blur-sm border border-black/[0.06] shadow-2xl shadow-black/10 flex items-center justify-center p-4 group-hover:scale-105 group-hover:border-black/[0.12] transition-all duration-500">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={venture.logo}
@@ -440,11 +439,11 @@ export default function Home() {
                       {/* Hover overlay with CTA */}
                       <div className="absolute inset-0 bg-gradient-to-t from-surface/70 via-transparent to-transparent z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       <div className="absolute bottom-5 left-5 right-5 z-30 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-2 bg-white/[0.06] backdrop-blur-xl border border-white/[0.1] text-white px-5 py-2.5 rounded-full uppercase tracking-[0.2em] text-[9px] font-medium">
+                        <span className="inline-flex items-center gap-2 bg-black/[0.06] backdrop-blur-xl border border-black/[0.1] text-on-surface px-5 py-2.5 rounded-full uppercase tracking-[0.2em] text-[9px] font-medium">
                           View Case Study
                           <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
                         </span>
-                        <span className="uppercase tracking-[0.15em] text-[9px] text-on-surface-variant/50 border border-white/[0.06] px-3 py-1.5 rounded-md font-medium bg-surface/40 backdrop-blur-xl">
+                        <span className="uppercase tracking-[0.15em] text-[9px] text-on-surface-variant/70 border border-black/[0.06] px-3 py-1.5 rounded-md font-medium bg-surface/40 backdrop-blur-xl">
                           {venture.tag}
                         </span>
                       </div>
@@ -452,7 +451,7 @@ export default function Home() {
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-8 h-8 rounded-lg overflow-hidden bg-surface-container-high border border-white/[0.04] flex items-center justify-center p-1 shrink-0">
+                          <div className="w-8 h-8 rounded-lg overflow-hidden bg-surface-container-high border border-black/[0.04] flex items-center justify-center p-1 shrink-0">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={venture.logo}
@@ -464,7 +463,7 @@ export default function Home() {
                             {venture.title}
                           </h3>
                         </div>
-                        <p className="text-[14px] text-on-surface-variant/45 font-light leading-relaxed mb-5">
+                        <p className="text-[14px] text-on-surface-variant/65 font-light leading-relaxed mb-5">
                           {venture.description}
                         </p>
                         <div className="flex gap-8">
@@ -473,14 +472,14 @@ export default function Home() {
                               <div className="text-lg font-bold text-on-surface/70 tracking-tight">
                                 {metric.value}
                               </div>
-                              <div className="text-[9px] text-on-surface-variant/30 uppercase tracking-[0.1em] font-medium">
+                              <div className="text-[9px] text-on-surface-variant/55 uppercase tracking-[0.1em] font-medium">
                                 {metric.label}
                               </div>
                             </div>
                           ))}
                         </div>
                       </div>
-                      <span className="shrink-0 uppercase tracking-[0.15em] text-[9px] text-on-surface-variant/30 border border-white/[0.04] px-3 py-1.5 rounded-md font-medium">
+                      <span className="shrink-0 uppercase tracking-[0.15em] text-[9px] text-on-surface-variant/55 border border-black/[0.04] px-3 py-1.5 rounded-md font-medium">
                         {venture.tag}
                       </span>
                     </div>
@@ -502,9 +501,9 @@ export default function Home() {
             <ScrollReveal>
               <div className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
-                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/[0.05] bg-white/[0.02] mb-6">
+                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.05] bg-black/[0.02] mb-6">
                     <span className="material-symbols-outlined text-[12px] text-primary/50">route</span>
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/40 font-medium">
+                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-medium">
                       Methodology
                     </span>
                   </div>
@@ -514,7 +513,7 @@ export default function Home() {
                     <span className="text-gradient-subtle">Approach</span>
                   </h2>
                 </div>
-                <p className="text-base text-on-surface-variant/50 max-w-sm font-light leading-relaxed">
+                <p className="text-base text-on-surface-variant/70 max-w-sm font-light leading-relaxed">
                   A rigorous, multi-disciplinary methodology ensuring
                   excellence from concept to deployment — battle-tested across 200+ projects.
                 </p>
@@ -522,8 +521,8 @@ export default function Home() {
             </ScrollReveal>
 
             <div className="relative">
-              <div className="md:hidden absolute left-4 top-0 bottom-0 w-[1px] bg-gradient-to-b from-primary/20 via-white/[0.04] to-primary/20" />
-              <div className="hidden md:block absolute top-[40px] left-[3%] w-[94%] h-[1px] bg-gradient-to-r from-primary/15 via-white/[0.04] to-primary/15" />
+              <div className="md:hidden absolute left-4 top-0 bottom-0 w-[1px] bg-gradient-to-b from-primary/20 via-black/[0.06] to-primary/20" />
+              <div className="hidden md:block absolute top-[40px] left-[3%] w-[94%] h-[1px] bg-gradient-to-r from-primary/15 via-black/[0.06] to-primary/15" />
 
               <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6 relative">
                 {APPROACH_STEPS.map((step, i) => (
@@ -533,7 +532,7 @@ export default function Home() {
                         className={`absolute left-0 md:absolute md:top-0 md:left-0 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-500 ${
                           i === 0
                             ? "bg-primary/15 border-2 border-primary shadow-[0_0_20px_rgba(59,79,255,0.2)]"
-                            : "bg-surface border-2 border-white/[0.06] group-hover:border-primary/30 group-hover:bg-primary/5"
+                            : "bg-surface border-2 border-black/[0.06] group-hover:border-primary/30 group-hover:bg-primary/5"
                         }`}
                       >
                         <span className="material-symbols-outlined text-[12px] text-primary">
@@ -541,20 +540,20 @@ export default function Home() {
                         </span>
                       </div>
 
-                      <div className="text-[48px] font-light text-white/[0.02] mb-2 group-hover:text-primary/10 transition-colors duration-500 leading-none">
+                      <div className="text-[48px] font-light text-on-surface/[0.06] mb-2 group-hover:text-primary/10 transition-colors duration-500 leading-none">
                         {step.num}
                       </div>
                       <h3 className="text-lg font-semibold text-on-surface mb-3 tracking-[-0.01em] group-hover:text-primary transition-colors duration-300">
                         {step.title}
                       </h3>
-                      <p className="text-[13px] text-on-surface-variant/40 font-light leading-relaxed mb-5">
+                      <p className="text-[13px] text-on-surface-variant/60 font-light leading-relaxed mb-5">
                         {step.description}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {step.details.map((detail) => (
                           <span
                             key={detail}
-                            className="inline-flex items-center px-2.5 py-1 rounded text-[9px] uppercase tracking-[0.1em] font-medium bg-white/[0.015] border border-white/[0.03] text-on-surface-variant/30 group-hover:text-on-surface-variant/50 group-hover:border-white/[0.06] transition-all duration-500"
+                            className="inline-flex items-center px-2.5 py-1 rounded text-[9px] uppercase tracking-[0.1em] font-medium bg-black/[0.015] border border-black/[0.03] text-on-surface-variant/55 group-hover:text-on-surface-variant/70 group-hover:border-black/[0.06] transition-all duration-500"
                           >
                             {detail}
                           </span>
@@ -588,9 +587,9 @@ export default function Home() {
             <ScrollReveal>
               <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
-                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/[0.05] bg-white/[0.02] mb-6">
+                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.05] bg-black/[0.02] mb-6">
                     <span className="material-symbols-outlined text-[12px] text-primary/50">groups</span>
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/40 font-medium">
+                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-medium">
                       Leadership Team
                     </span>
                   </div>
@@ -600,7 +599,7 @@ export default function Home() {
                     <span className="text-gradient-subtle">the Extraordinary</span>
                   </h2>
                 </div>
-                <p className="text-base text-on-surface-variant/50 max-w-sm font-light leading-relaxed">
+                <p className="text-base text-on-surface-variant/70 max-w-sm font-light leading-relaxed">
                   A world-class team of engineers, designers, and strategists
                   united by a shared obsession with excellence.
                 </p>
@@ -625,9 +624,9 @@ export default function Home() {
                           {["work", "link", "mail"].map((social) => (
                             <div
                               key={social}
-                              className="w-9 h-9 rounded-lg bg-white/[0.06] backdrop-blur-xl border border-white/[0.08] flex items-center justify-center hover:bg-white/[0.12] transition-colors duration-300"
+                              className="w-9 h-9 rounded-lg bg-black/[0.06] backdrop-blur-xl border border-black/[0.08] flex items-center justify-center hover:bg-black/[0.12] transition-colors duration-300"
                             >
-                              <span className="material-symbols-outlined text-[14px] text-white/60">
+                              <span className="material-symbols-outlined text-[14px] text-on-surface/60">
                                 {social}
                               </span>
                             </div>
@@ -641,14 +640,14 @@ export default function Home() {
                           <h3 className="text-xl font-bold text-on-surface transition-colors duration-300 group-hover:text-primary tracking-[-0.01em]">
                             {member.name}
                           </h3>
-                          <span className="text-[10px] text-white/[0.06] font-mono">
+                          <span className="text-[10px] text-on-surface/[0.08] font-mono">
                             {member.num}
                           </span>
                         </div>
                         <p className="text-[11px] text-primary/40 uppercase tracking-[0.2em] font-medium">
                           {member.role}
                         </p>
-                        <p className="text-[13px] text-on-surface-variant/40 font-light leading-relaxed">
+                        <p className="text-[13px] text-on-surface-variant/60 font-light leading-relaxed">
                           {member.description}
                         </p>
                         <div className="flex flex-wrap gap-2 pt-1">
@@ -689,12 +688,12 @@ export default function Home() {
                 </div>
 
                 <div className="relative z-10">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.04] bg-white/[0.015] mb-8">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black/[0.04] bg-black/[0.015] mb-8">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
                     </span>
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/35 font-medium">
+                    <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/55 font-medium">
                       Available for new projects
                     </span>
                   </div>
@@ -702,19 +701,19 @@ export default function Home() {
                   <TextReveal className="text-[clamp(32px,6vw,68px)] tracking-[-0.05em] text-on-surface mb-6 font-bold leading-[1.05]">
                     Let&apos;s build the future.
                   </TextReveal>
-                  <p className="text-lg md:text-xl text-on-surface-variant/50 max-w-xl mx-auto mb-14 font-light leading-relaxed">
-                    Partner with StackOne to engineer your next extraordinary
+                  <p className="text-lg md:text-xl text-on-surface-variant/70 max-w-xl mx-auto mb-14 font-light leading-relaxed">
+                    Partner with StackOne Solutions to engineer your next extraordinary
                     digital product. From concept to scale, we deliver excellence.
                   </p>
-                  <Link
-                    className="relative z-10 inline-flex items-center justify-center btn-primary text-white px-16 py-5 rounded-xl hover:scale-[1.02] transition-all duration-400 uppercase tracking-[0.2em] text-[12px] font-bold shadow-xl shadow-primary/15"
-                    href="/auth/register"
+                  <a
+                    className="relative z-10 inline-flex items-center justify-center btn-primary text-on-primary px-16 py-5 rounded-xl hover:scale-[1.02] transition-all duration-400 uppercase tracking-[0.2em] text-[12px] font-bold shadow-xl shadow-primary/15"
+                    href="mailto:hello@thestackone.com"
                   >
                     <span className="relative z-10 flex items-center gap-2">
-                      Get Started
+                      Start a project
                       <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                     </span>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </ScrollReveal>
@@ -723,12 +722,12 @@ export default function Home() {
       </main>
 
       {/* ====== FOOTER ====== */}
-      <footer className="bg-surface-container-lowest border-t border-white/[0.03] w-full relative z-10">
+      <footer className="bg-surface-container-lowest border-t border-black/[0.03] w-full relative z-10">
         <div className="max-w-[1440px] mx-auto px-6 md:px-20">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8 py-16">
             <div className="col-span-2">
               <div className="text-xl font-bold text-on-surface mb-4 tracking-[-0.02em] flex items-center gap-2">
-                <div className="w-7 h-7 rounded-md overflow-hidden ring-1 ring-white/[0.08]">
+                <div className="w-7 h-7 rounded-md overflow-hidden ring-1 ring-black/[0.08]">
                   <img
                     alt="StackOne Solutions"
                     className="w-full h-full object-cover"
@@ -737,7 +736,7 @@ export default function Home() {
                 </div>
                 StackOne Solutions
               </div>
-              <p className="text-[13px] text-on-surface-variant/30 font-light leading-relaxed max-w-xs mb-6">
+              <p className="text-[13px] text-on-surface-variant/55 font-light leading-relaxed max-w-xs mb-6">
                 Engineering the extraordinary. We build digital products for the
                 world&apos;s most ambitious brands.
               </p>
@@ -751,10 +750,10 @@ export default function Home() {
                   <a
                     key={social.label}
                     href="#"
-                    className="w-9 h-9 rounded-lg bg-white/[0.02] border border-white/[0.04] flex items-center justify-center hover:bg-white/[0.06] hover:border-white/[0.1] transition-all duration-300"
+                    className="w-9 h-9 rounded-lg bg-black/[0.02] border border-black/[0.04] flex items-center justify-center hover:bg-black/[0.06] hover:border-black/[0.1] transition-all duration-300"
                     aria-label={social.label}
                   >
-                    <span className="material-symbols-outlined text-[14px] text-on-surface-variant/30 hover:text-primary transition-colors duration-300">
+                    <span className="material-symbols-outlined text-[14px] text-on-surface-variant/55 hover:text-primary transition-colors duration-300">
                       {social.icon}
                     </span>
                   </a>
@@ -764,14 +763,14 @@ export default function Home() {
 
             {FOOTER_LINKS_COLUMNS.map((column) => (
               <div key={column.title}>
-                <h4 className="text-[10px] uppercase tracking-[0.15em] text-on-surface-variant/20 font-semibold mb-4">
+                <h4 className="text-[10px] uppercase tracking-[0.15em] text-on-surface-variant/45 font-semibold mb-4">
                   {column.title}
                 </h4>
                 <ul className="space-y-2.5">
                   {column.links.map((link) => (
                     <li key={link}>
                       <a
-                        className="text-[13px] text-on-surface-variant/35 hover:text-on-surface-variant/60 transition-colors duration-300 font-light"
+                        className="text-[13px] text-on-surface-variant/55 hover:text-on-surface-variant/75 transition-colors duration-300 font-light"
                         href="#"
                       >
                         {link}
@@ -783,15 +782,15 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="border-t border-white/[0.03] py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-[10px] text-on-surface-variant/15 uppercase tracking-[0.1em] font-medium">
-              &copy; 2024 StackOne Architectural Systems. All rights reserved.
+          <div className="border-t border-black/[0.03] py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-[10px] text-on-surface-variant/40 uppercase tracking-[0.1em] font-medium">
+              &copy; 2024 StackOne Solutions. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               {["Privacy", "Terms", "Cookies", "Security"].map((link) => (
                 <a
                   key={link}
-                  className="text-[10px] text-on-surface-variant/15 hover:text-on-surface-variant/35 uppercase tracking-[0.1em] font-medium transition-colors duration-300"
+                  className="text-[10px] text-on-surface-variant/40 hover:text-on-surface-variant/55 uppercase tracking-[0.1em] font-medium transition-colors duration-300"
                   href="#"
                 >
                   {link}

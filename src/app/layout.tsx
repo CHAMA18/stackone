@@ -4,9 +4,9 @@ import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StackOne | Engineering the Extraordinary",
+  title: "StackOne Solutions | Engineering the Extraordinary",
   description:
-    "We build digital products for the world's most ambitious brands. Transforming complex challenges into elegant, high-performance solutions through precision engineering and visionary design.",
+    "StackOne Solutions builds digital products for the world's most ambitious brands. Transforming complex challenges into elegant, high-performance solutions through precision engineering and visionary design.",
   verification: {
     google: "Okjj1Oea4gNMePMQjkhZdWxEDNpWIuxsrzfSnd7H4yE",
   },
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap"

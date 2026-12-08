@@ -98,17 +98,17 @@ export function Testimonials() {
                     <div className="text-base md:text-lg font-semibold text-on-surface tracking-[-0.01em]">
                       {current.author}
                     </div>
-                    <div className="text-sm text-on-surface-variant/50 font-light mt-1">
+                    <div className="text-sm text-on-surface-variant/70 font-light mt-1">
                       {current.role}
                     </div>
                   </div>
 
                   {/* Company badge */}
-                  <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-white/[0.06] bg-white/[0.02]">
+                  <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-black/[0.06] bg-black/[0.02]">
                     <span className="material-symbols-outlined text-[14px] text-primary/50">
                       business
                     </span>
-                    <span className="text-[11px] text-on-surface-variant/50 font-medium">
+                    <span className="text-[11px] text-on-surface-variant/70 font-medium">
                       {current.company}
                     </span>
                   </div>
@@ -131,11 +131,11 @@ export function Testimonials() {
                     width: i === activeIndex ? "32px" : "16px",
                     backgroundColor:
                       i === activeIndex
-                        ? "rgba(139, 159, 255, 0.6)"
+                        ? "rgba(23, 21, 15, 0.6)"
                         : "rgba(255, 255, 255, 0.08)",
                     boxShadow:
                       i === activeIndex
-                        ? "0 0 12px rgba(139, 159, 255, 0.3)"
+                        ? "0 0 12px rgba(23, 21, 15, 0.3)"
                         : "none",
                   }}
                 />

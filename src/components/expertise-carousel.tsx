@@ -12,9 +12,9 @@ const CARDS = [
     description:
       "Defining the roadmap from inception to launch. We identify market opportunities, validate technical feasibility, and craft product visions that align business objectives with user needs to create sustainable competitive advantages.",
     features: ["Market Analysis", "Product Roadmapping", "User Research", "Competitive Intelligence"],
-    accent: "#3b4fff",
-    accentLight: "rgba(59, 79, 255, 0.12)",
-    accentMid: "rgba(59, 79, 255, 0.05)",
+    accent: "#17150f",
+    accentLight: "rgba(23, 21, 15, 0.12)",
+    accentMid: "rgba(23, 21, 15, 0.05)",
   },
   {
     icon: "code_blocks",
@@ -23,9 +23,9 @@ const CARDS = [
     description:
       "End-to-end engineering with modern frameworks. From reactive frontends to resilient microservices, we build systems that scale gracefully under demanding conditions and deliver exceptional user experiences.",
     features: ["React / Next.js", "Microservices", "API Design", "Performance Optimization"],
-    accent: "#8b5cf6",
-    accentLight: "rgba(139, 92, 246, 0.12)",
-    accentMid: "rgba(139, 92, 246, 0.05)",
+    accent: "#6b6659",
+    accentLight: "rgba(107, 102, 89, 0.12)",
+    accentMid: "rgba(107, 102, 89, 0.05)",
   },
   {
     icon: "memory",
@@ -34,9 +34,9 @@ const CARDS = [
     description:
       "Integrating intelligent algorithms to automate workflows and unlock insights. From predictive models to generative AI, we embed intelligence at the core of your product to drive efficiency and innovation.",
     features: ["LLM Integration", "Predictive Models", "Computer Vision", "NLP Pipelines"],
-    accent: "#06b6d4",
-    accentLight: "rgba(6, 182, 212, 0.12)",
-    accentMid: "rgba(6, 182, 212, 0.05)",
+    accent: "#8a8477",
+    accentLight: "rgba(138, 132, 119, 0.12)",
+    accentMid: "rgba(138, 132, 119, 0.05)",
   },
   {
     icon: "cloud",
@@ -45,9 +45,9 @@ const CARDS = [
     description:
       "Architecting secure, scalable cloud environments optimized for performance. Multi-region deployments, zero-downtime releases, and infrastructure as code built for growth and enterprise-grade reliability.",
     features: ["AWS / GCP / Azure", "Kubernetes", "CI/CD Pipelines", "Infrastructure as Code"],
-    accent: "#f472b6",
-    accentLight: "rgba(244, 114, 182, 0.12)",
-    accentMid: "rgba(244, 114, 182, 0.05)",
+    accent: "#a79f8c",
+    accentLight: "rgba(167, 159, 140, 0.12)",
+    accentMid: "rgba(167, 159, 140, 0.05)",
   },
 ];
 
@@ -160,7 +160,7 @@ export function ExpertiseCarousel() {
           {/* Section header */}
           <div className="max-w-[1440px] mx-auto w-full mb-12 md:mb-16">
             <motion.div
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/[0.05] bg-white/[0.02] mb-6"
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.05] bg-black/[0.02] mb-6"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -169,7 +169,7 @@ export function ExpertiseCarousel() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary-container" />
               </span>
-              <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/50 font-medium">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/70 font-medium">
                 Core Competencies
               </span>
             </motion.div>
@@ -224,14 +224,14 @@ export function ExpertiseCarousel() {
                         className="relative p-8 md:p-10 border rounded-[24px]"
                         animate={{
                           background: isActive
-                            ? `linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)`
-                            : `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.005) 100%)`,
+                            ? `linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 100%)`
+                            : `linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.45) 100%)`,
                           borderColor: isActive
                             ? `${card.accent}25`
                             : "rgba(255, 255, 255, 0.03)",
                           boxShadow: isActive
-                            ? `0 24px 80px rgba(0,0,0,0.4), 0 0 80px ${card.accentLight}, inset 0 1px 0 rgba(255,255,255,0.04)`
-                            : "0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.02)",
+                            ? `0 24px 80px rgba(23,21,15,0.14), 0 0 80px ${card.accentLight}, inset 0 1px 0 rgba(255,255,255,0.04)`
+                            : "0 8px 32px rgba(23,21,15,0.08), inset 0 1px 0 rgba(255,255,255,0.7)",
                         }}
                         transition={{ duration: 0.6, ease: "easeInOut" }}
                         style={{
@@ -273,7 +273,7 @@ export function ExpertiseCarousel() {
                             animate={{
                               backgroundColor: isActive
                                 ? card.accentLight
-                                : "rgba(255,255,255,0.02)",
+                                : "rgba(255,255,255,0.7)",
                               boxShadow: isActive
                                 ? `0 0 40px ${card.accentLight}`
                                 : "none",
@@ -282,7 +282,7 @@ export function ExpertiseCarousel() {
                           >
                             <motion.span
                               className="material-symbols-outlined text-[24px]"
-                              animate={{ color: isActive ? card.accent : "#6d7bff" }}
+                              animate={{ color: isActive ? card.accent : "#17150f" }}
                               transition={{ duration: 0.5 }}
                             >
                               {card.icon}
@@ -293,7 +293,7 @@ export function ExpertiseCarousel() {
                           <motion.div
                             className="uppercase tracking-[0.2em] text-[9px] font-semibold mb-3"
                             animate={{
-                              color: isActive ? card.accent : "rgba(109, 123, 255, 0.25)",
+                              color: isActive ? card.accent : "rgba(23, 21, 15, 0.25)",
                             }}
                             transition={{ duration: 0.5 }}
                           >
@@ -306,7 +306,7 @@ export function ExpertiseCarousel() {
                           </h3>
 
                           {/* Description */}
-                          <p className="text-[14px] text-on-surface-variant/45 font-light leading-relaxed mb-6">
+                          <p className="text-[14px] text-on-surface-variant/65 font-light leading-relaxed mb-6">
                             {card.description}
                           </p>
 
@@ -370,7 +370,7 @@ export function ExpertiseCarousel() {
                           animate={{
                             color: isActive
                               ? `${card.accent}08`
-                              : "rgba(255,255,255,0.015)",
+                              : "rgba(255,255,255,0.6)",
                             scale: isActive ? 1 : 0.88,
                           }}
                           transition={{ duration: 0.7 }}
@@ -394,7 +394,7 @@ export function ExpertiseCarousel() {
                 style={{
                   width: i === activeIndex ? "52px" : "20px",
                   backgroundColor:
-                    i === activeIndex ? card.accent : "rgba(255,255,255,0.06)",
+                    i === activeIndex ? card.accent : "rgba(23,21,15,0.12)",
                   boxShadow:
                     i === activeIndex
                       ? `0 0 16px ${card.accent}50`
@@ -415,7 +415,7 @@ export function ExpertiseCarousel() {
                 }}
               />
             ))}
-            <span className="ml-4 text-[10px] text-on-surface-variant/20 uppercase tracking-[0.15em] font-mono font-medium">
+            <span className="ml-4 text-[10px] text-on-surface-variant/45 uppercase tracking-[0.15em] font-mono font-medium">
               {String(activeIndex + 1).padStart(2, "0")} / {String(CARDS.length).padStart(2, "0")}
             </span>
           </div>
@@ -427,10 +427,10 @@ export function ExpertiseCarousel() {
           animate={{ opacity: scrollProgress < 0.05 ? 0.35 : 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="text-[10px] text-on-surface-variant/30 uppercase tracking-[0.3em] font-medium">
+          <span className="text-[10px] text-on-surface-variant/55 uppercase tracking-[0.3em] font-medium">
             Scroll to explore
           </span>
-          <span className="material-symbols-outlined text-[14px] text-on-surface-variant/25 animate-bounce">
+          <span className="material-symbols-outlined text-[14px] text-on-surface-variant/50 animate-bounce">
             arrow_downward
           </span>
         </motion.div>

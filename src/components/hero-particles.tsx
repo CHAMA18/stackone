@@ -75,7 +75,7 @@ export function HeroParticles() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(139, 159, 255, ${opacity})`;
+            ctx.strokeStyle = `rgba(23, 21, 15, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -117,14 +117,14 @@ export function HeroParticles() {
         // Draw particle with glow
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(139, 159, 255, ${p.alpha})`;
+        ctx.fillStyle = `rgba(23, 21, 15, ${p.alpha})`;
         ctx.fill();
 
         // Subtle glow
         if (p.radius > 1) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius * 3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(59, 107, 255, ${p.alpha * 0.1})`;
+          ctx.fillStyle = `rgba(23, 21, 15, ${p.alpha * 0.1})`;
           ctx.fill();
         }
       });
@@ -158,7 +158,7 @@ export function HeroParticles() {
       particles.forEach((p) => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(139, 159, 255, ${p.baseAlpha})`;
+        ctx.fillStyle = `rgba(23, 21, 15, ${p.baseAlpha})`;
         ctx.fill();
       });
     }

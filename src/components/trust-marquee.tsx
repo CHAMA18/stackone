@@ -37,7 +37,7 @@ export function TrustMarquee() {
   return (
     <section className="py-16 md:py-24 relative overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 md:px-20 mb-10">
-        <p className="text-center text-[11px] text-on-surface-variant/30 uppercase tracking-[0.3em] font-medium">
+        <p className="text-center text-[11px] text-on-surface-variant/55 uppercase tracking-[0.3em] font-medium">
           Trusted by industry leaders worldwide
         </p>
       </div>

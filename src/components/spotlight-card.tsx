@@ -8,7 +8,7 @@ interface SpotlightCardProps {
   glowColor?: string;
 }
 
-export function SpotlightCard({ children, className = "", glowColor = "rgba(109, 123, 255, 0.06)" }: SpotlightCardProps) {
+export function SpotlightCard({ children, className = "", glowColor = "rgba(23, 21, 15, 0.06)" }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {

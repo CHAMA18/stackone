@@ -100,7 +100,7 @@ export function TechStack() {
               <span className="text-gradient-subtle">Stack</span>
             </h2>
           </div>
-          <p className="text-base text-on-surface-variant/60 max-w-sm font-light leading-relaxed">
+          <p className="text-base text-on-surface-variant/75 max-w-sm font-light leading-relaxed">
             We leverage the most powerful and battle-tested technologies to build
             solutions that perform at scale. Every tool is chosen with precision.
           </p>
@@ -112,7 +112,7 @@ export function TechStack() {
             <div
               key={category.category}
               ref={(el) => { cardRefs.current[catIndex] = el; }}
-              className="tech-card glass-panel rounded-2xl p-6 md:p-8 border border-white/[0.04]"
+              className="tech-card glass-panel rounded-2xl p-6 md:p-8 border border-black/[0.04]"
             >
               {/* Category header */}
               <div className="flex items-center gap-3 mb-8">
@@ -131,12 +131,12 @@ export function TechStack() {
                 {category.technologies.map((tech) => (
                   <div
                     key={tech.name}
-                    className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white/[0.03] transition-colors duration-300 group/tech cursor-default"
+                    className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-black/[0.03] transition-colors duration-300 group/tech cursor-default"
                   >
-                    <span className="material-symbols-outlined text-[14px] text-on-surface-variant/30 group-hover/tech:text-primary/60 transition-colors duration-300">
+                    <span className="material-symbols-outlined text-[14px] text-on-surface-variant/55 group-hover/tech:text-primary/60 transition-colors duration-300">
                       {tech.icon}
                     </span>
-                    <span className="text-[13px] text-on-surface-variant/60 font-light group-hover/tech:text-on-surface-variant/90 transition-colors duration-300">
+                    <span className="text-[13px] text-on-surface-variant/75 font-light group-hover/tech:text-on-surface-variant/90 transition-colors duration-300">
                       {tech.name}
                     </span>
                   </div>
