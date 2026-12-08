@@ -1,39 +1,43 @@
 "use client";
 
-const CLIENTS = [
-  "Google", "Microsoft", "Stripe", "Vercel", "Linear",
-  "Figma", "Notion", "Spotify", "Airbnb", "Shopify",
-  "Slack", "Datadog", "Cloudflare", "Twilio", "Okta",
-  "Segment", "Framer", "Supabase", "Railway", "Planetscale",
-];
+import { CLIENT_LOGOS, type ClientLogo } from "./client-logos";
 
-const LOGO_STYLES: Record<string, { color: string; weight: number }> = {
-  Google: { color: "#4285f4", weight: 700 },
-  Microsoft: { color: "#00a4ef", weight: 700 },
-  Stripe: { color: "#635bff", weight: 700 },
-  Vercel: { color: "#ffffff", weight: 700 },
-  Linear: { color: "#5e6ad2", weight: 600 },
-  Figma: { color: "#a259ff", weight: 700 },
-  Notion: { color: "#ffffff", weight: 700 },
-  Spotify: { color: "#1db954", weight: 700 },
-  Airbnb: { color: "#ff5a5f", weight: 700 },
-  Shopify: { color: "#96bf48", weight: 700 },
-  Slack: { color: "#e01e5a", weight: 700 },
-  Datadog: { color: "#632ca6", weight: 700 },
-  Cloudflare: { color: "#f6821f", weight: 700 },
-  Twilio: { color: "#f22f46", weight: 700 },
-  Okta: { color: "#007dc1", weight: 700 },
-  Segment: { color: "#52bd95", weight: 700 },
-  Framer: { color: "#0055ff", weight: 700 },
-  Supabase: { color: "#3ecf8e", weight: 700 },
-  Railway: { color: "#ffffff", weight: 700 },
-  Planetscale: { color: "#ffffff", weight: 700 },
-};
+const ROW_ONE = CLIENT_LOGOS.slice(0, 10);
+const ROW_TWO = CLIENT_LOGOS.slice(10);
+
+function LogoTrack({ logos, reverse }: { logos: ClientLogo[]; reverse?: boolean }) {
+  // Duplicate the set so the -50% / 0 keyframes loop seamlessly.
+  const items = [...logos, ...logos];
+
+  return (
+    <div className="relative">
+      <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-24 md:w-40 bg-gradient-to-r from-surface to-transparent" />
+      <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-24 md:w-40 bg-gradient-to-l from-surface to-transparent" />
+      <div className={reverse ? "flex animate-marquee-reverse" : "flex animate-marquee"}>
+        {items.map((logo, i) => (
+          <div
+            key={`${reverse ? "b" : "a"}-${logo.name}-${i}`}
+            className="group flex h-10 shrink-0 items-center justify-center px-7 md:px-12"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt={logo.name}
+              className="max-w-none object-contain opacity-55 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+              decoding="async"
+              height={logo.height}
+              loading="lazy"
+              src={logo.file}
+              style={{ width: logo.width, height: logo.height }}
+              width={logo.width}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function TrustMarquee() {
-  const firstHalf = CLIENTS.slice(0, CLIENTS.length / 2);
-  const secondHalf = CLIENTS.slice(CLIENTS.length / 2);
-
   return (
     <section className="py-16 md:py-24 relative overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 md:px-20 mb-10">
@@ -42,52 +46,9 @@ export function TrustMarquee() {
         </p>
       </div>
 
-      {/* Row 1 - Left to Right */}
-      <div className="relative mb-4">
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-surface to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-surface to-transparent z-10 pointer-events-none" />
-        <div className="flex animate-marquee">
-          {[...firstHalf, ...firstHalf].map((client, i) => (
-            <div
-              key={`row1-${client}-${i}`}
-              className="flex items-center justify-center shrink-0 mx-8 md:mx-12 group cursor-default"
-            >
-              <span
-                className="text-lg md:text-xl whitespace-nowrap transition-all duration-500 group-hover:opacity-100 opacity-40 font-semibold tracking-tight"
-                style={{
-                  color: LOGO_STYLES[client]?.color || "rgba(255,255,255,0.4)",
-                  fontWeight: LOGO_STYLES[client]?.weight || 600,
-                }}
-              >
-                {client}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Row 2 - Right to Left */}
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-surface to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-surface to-transparent z-10 pointer-events-none" />
-        <div className="flex animate-marquee-reverse">
-          {[...secondHalf, ...secondHalf].map((client, i) => (
-            <div
-              key={`row2-${client}-${i}`}
-              className="flex items-center justify-center shrink-0 mx-8 md:mx-12 group cursor-default"
-            >
-              <span
-                className="text-lg md:text-xl whitespace-nowrap transition-all duration-500 group-hover:opacity-100 opacity-40 font-semibold tracking-tight"
-                style={{
-                  color: LOGO_STYLES[client]?.color || "rgba(255,255,255,0.4)",
-                  fontWeight: LOGO_STYLES[client]?.weight || 600,
-                }}
-              >
-                {client}
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="space-y-6 md:space-y-8">
+        <LogoTrack logos={ROW_ONE} />
+        <LogoTrack logos={ROW_TWO} reverse />
       </div>
     </section>
   );
