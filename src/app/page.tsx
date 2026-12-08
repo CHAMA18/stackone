@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HeroParticles } from "@/components/hero-particles";
-import { MouseGradient } from "@/components/mouse-gradient";
 import { PremiumCursor } from "@/components/premium-cursor";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -13,7 +11,6 @@ import { TechStack } from "@/components/tech-stack";
 import { Testimonials } from "@/components/testimonials";
 import { ParallaxImage } from "@/components/parallax-image";
 import { SpotlightCard } from "@/components/spotlight-card";
-import { AuroraBackground } from "@/components/aurora-background";
 import { SectionHeading } from "@/components/section-heading";
 import { StatementBand } from "@/components/statement-band";
 
@@ -224,10 +221,6 @@ export default function Home() {
 
   return (
     <div id="top" className="relative flex min-h-screen flex-col">
-      <AuroraBackground />
-      <div className="bg-grain" />
-      <div id="hero-gradient" />
-      <MouseGradient />
       <PremiumCursor />
       <ScrollProgress />
 
@@ -338,26 +331,6 @@ export default function Home() {
           className="relative flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden"
           id="hero-section"
         >
-          {/* Cinematic background film */}
-          <div aria-hidden="true" className="hero-video-layer">
-            <video
-              autoPlay
-              className="hero-video"
-              disablePictureInPicture
-              loop
-              muted
-              playsInline
-              poster="/video/hero-poster.jpg"
-              preload="metadata"
-              tabIndex={-1}
-            >
-              <source src="/video/hero-bg.mp4" type="video/mp4" />
-            </video>
-            <div className="hero-video-scrim" />
-          </div>
-
-          <HeroParticles />
-
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-6 pb-8 pt-10 md:px-20 md:pb-10 md:pt-14">
             {/* Meta rail */}
             <div className="flex animate-fade-in items-center justify-between gap-4 border-b border-black/[0.08] pb-4">
