@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "StackOne | Engineering the Extraordinary",
   description:
     "We build digital products for the world's most ambitious brands. Transforming complex challenges into elegant, high-performance solutions through precision engineering and visionary design.",
+  verification: {
+    google: "Okjj1Oea4gNMePMQjkhZdWxEDNpWIuxsrzfSnd7H4yE",
+  },
   keywords: [
     "StackOne",
     "Engineering",

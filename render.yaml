@@ -1,5 +1,16 @@
 services:
-  - type: static
+  - type: web
     name: stackone
-    buildCommand: npm install && npm run build
-    staticPublishPath: out
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install --no-audit --no-fund && npx prisma generate && npm run build
+    startCommand: export DATABASE_URL="file:$PWD/db/custom.db"; mkdir -p db; npx prisma db push --skip-generate --accept-data-loss; export NEXTAUTH_URL="${NEXTAUTH_URL:-$RENDER_EXTERNAL_URL}"; npm run start
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: NEXTAUTH_SECRET
+        generateValue: true

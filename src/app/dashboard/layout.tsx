@@ -97,15 +97,15 @@ export default function DashboardLayout({
           {/* Logo */}
           <div className="p-6 border-b border-white/[0.04]">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-primary-container/15 flex items-center justify-center ring-1 ring-white/[0.06]">
+              <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shadow-sm ring-1 ring-white/[0.08]">
                 <img
-                  alt="StackOne"
+                  alt="StackOne Solutions"
                   className="w-full h-full object-cover"
-                  src="/images/stackone-logo.png"
+                  src="/images/stackone-mark.svg"
                 />
               </div>
-              <span className="text-lg font-bold text-gradient-subtle tracking-[-0.02em]">
-                StackOne
+              <span className="text-lg font-bold text-gradient-subtle tracking-[-0.02em] whitespace-nowrap">
+                StackOne Solutions
               </span>
             </Link>
           </div>

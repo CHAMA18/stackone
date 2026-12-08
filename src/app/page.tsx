@@ -216,19 +216,21 @@ export default function Home() {
 
       {/* ====== NAVIGATION ====== */}
       <nav className="fixed top-0 w-full z-50 nav-blur bg-surface/60 border-b border-white/[0.03] transition-all duration-500">
-        <div className="flex justify-between items-center px-6 md:px-20 h-20 w-full max-w-[1440px] mx-auto">
+        <div className="flex justify-between items-center px-4 sm:px-6 md:px-20 h-20 w-full max-w-[1440px] mx-auto">
           <a
             className="text-xl md:text-2xl font-bold tracking-[-0.03em] text-on-surface flex items-center gap-3 group"
             href="#"
           >
-            <div className="w-9 h-9 rounded-lg overflow-hidden bg-primary-container/15 flex items-center justify-center ring-1 ring-white/[0.06] group-hover:ring-primary/20 transition-all duration-300">
+            <div className="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center shadow-sm ring-1 ring-white/[0.08] group-hover:ring-primary/25 transition-all duration-300">
               <img
-                alt="StackOne Logo"
+                alt="StackOne Solutions Logo"
                 className="w-full h-full object-cover"
-                src="/images/stackone-logo.png"
+                src="/images/stackone-mark.svg"
               />
             </div>
-            <span className="text-gradient-subtle">StackOne</span>
+            <span className="text-gradient-subtle whitespace-nowrap text-[13px] sm:text-xl md:text-2xl">
+              StackOne Solutions
+            </span>
           </a>
 
           {/* Desktop nav links */}
@@ -246,7 +248,7 @@ export default function Home() {
           </div>
 
           {/* Auth buttons - visible on ALL screen sizes */}
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
             {/* Desktop-only availability badge */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.05] bg-white/[0.02]">
               <span className="relative flex h-1.5 w-1.5">
@@ -265,7 +267,7 @@ export default function Home() {
             </Link>
             <Link
               href="/auth/register"
-              className="inline-flex items-center justify-center btn-primary text-white px-5 md:px-7 py-2 md:py-2.5 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold relative z-10"
+              className="inline-flex items-center justify-center btn-primary text-white px-4 md:px-7 py-2 md:py-2.5 rounded-lg uppercase tracking-[0.15em] text-[10px] font-bold relative z-10"
             >
               <span className="relative z-10">Get Started</span>
             </Link>
@@ -280,21 +282,28 @@ export default function Home() {
           className="relative min-h-screen flex items-center justify-center px-6 md:px-20 overflow-hidden"
           id="hero-section"
         >
+          {/* Cinematic background film */}
+          <div aria-hidden="true" className="hero-video-layer">
+            <video
+              autoPlay
+              className="hero-video"
+              disablePictureInPicture
+              loop
+              muted
+              playsInline
+              poster="/video/hero-poster.jpg"
+              preload="metadata"
+              tabIndex={-1}
+            >
+              <source src="/video/hero-bg.mp4" type="video/mp4" />
+            </video>
+            <div className="hero-video-scrim" />
+          </div>
+
           <HeroParticles />
 
           <div className="relative z-10 max-w-[1440px] mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 md:col-start-3 text-center space-y-10">
-              {/* Status badge */}
-              <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-white/[0.05] bg-white/[0.02] inner-glow animate-slide-down-fade">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-container shadow-[0_0_12px_rgba(59,79,255,0.6)]" />
-                </span>
-                <span className="uppercase tracking-[0.2em] text-[10px] text-on-surface-variant/70 font-medium">
-                  Defining Next-Gen Software
-                </span>
-              </div>
-
               {/* Main headline */}
               <div className="animate-slide-up-fade delay-100">
                 <h1 className="text-[clamp(42px,8.5vw,88px)] leading-[1.02] tracking-[-0.05em] font-bold text-gradient-hero">
@@ -719,14 +728,14 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8 py-16">
             <div className="col-span-2">
               <div className="text-xl font-bold text-on-surface mb-4 tracking-[-0.02em] flex items-center gap-2">
-                <div className="w-7 h-7 rounded-md overflow-hidden bg-primary-container/15 ring-1 ring-white/[0.06]">
+                <div className="w-7 h-7 rounded-md overflow-hidden ring-1 ring-white/[0.08]">
                   <img
-                    alt="StackOne"
+                    alt="StackOne Solutions"
                     className="w-full h-full object-cover"
-                    src="/images/stackone-logo.png"
+                    src="/images/stackone-mark.svg"
                   />
                 </div>
-                StackOne
+                StackOne Solutions
               </div>
               <p className="text-[13px] text-on-surface-variant/30 font-light leading-relaxed max-w-xs mb-6">
                 Engineering the extraordinary. We build digital products for the

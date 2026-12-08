@@ -42,15 +42,15 @@ export default function SignInPage() {
       {/* Logo */}
       <div className="text-center mb-10">
         <Link href="/" className="inline-flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-lg overflow-hidden bg-primary-container/15 flex items-center justify-center ring-1 ring-white/[0.06] group-hover:ring-primary/20 transition-all duration-300">
+          <div className="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center shadow-sm ring-1 ring-white/[0.08] group-hover:ring-primary/25 transition-all duration-300">
             <img
-              alt="StackOne Logo"
+              alt="StackOne Solutions Logo"
               className="w-full h-full object-cover"
-              src="/images/stackone-logo.png"
+              src="/images/stackone-mark.svg"
             />
           </div>
-          <span className="text-2xl font-bold text-gradient-subtle tracking-[-0.03em]">
-            StackOne
+          <span className="text-2xl font-bold text-gradient-subtle tracking-[-0.03em] whitespace-nowrap">
+            StackOne Solutions
           </span>
         </Link>
       </div>
