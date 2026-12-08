@@ -10,19 +10,20 @@ function LogoTrack({ logos, reverse }: { logos: ClientLogo[]; reverse?: boolean 
   const items = [...logos, ...logos];
 
   return (
-    <div className="relative">
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-24 md:w-40 bg-gradient-to-r from-surface to-transparent" />
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-24 md:w-40 bg-gradient-to-l from-surface to-transparent" />
+    <div className="relative marquee-mask">
       <div className={reverse ? "flex animate-marquee-reverse" : "flex animate-marquee"}>
-        {items.map((logo, i) => (
+        {items.map((logo, i) => {
+          const isClone = i >= logos.length;
+          return (
           <div
             key={`${reverse ? "b" : "a"}-${logo.name}-${i}`}
-            className="group flex h-10 shrink-0 items-center justify-center px-7 md:px-12"
+            aria-hidden={isClone || undefined}
+            className="group flex h-11 shrink-0 items-center justify-center px-8 md:px-14"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              alt={logo.name}
-              className="max-w-none object-contain opacity-55 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+              alt={isClone ? "" : logo.name}
+              className="max-w-none object-contain opacity-50 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
               decoding="async"
               height={logo.height}
               loading="lazy"
@@ -31,7 +32,8 @@ function LogoTrack({ logos, reverse }: { logos: ClientLogo[]; reverse?: boolean 
               width={logo.width}
             />
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -39,14 +41,16 @@ function LogoTrack({ logos, reverse }: { logos: ClientLogo[]; reverse?: boolean 
 
 export function TrustMarquee() {
   return (
-    <section className="py-16 md:py-24 relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-20 mb-10">
-        <p className="text-center text-[11px] text-on-surface-variant/55 uppercase tracking-[0.3em] font-medium">
-          Trusted by industry leaders worldwide
+    <section className="relative overflow-hidden py-16 md:py-20">
+      <div className="mx-auto mb-10 flex max-w-[1440px] items-center justify-center gap-4 px-6 md:mb-12 md:px-20">
+        <span className="hidden h-px w-10 bg-on-surface/12 sm:block" />
+        <p className="text-center text-[9.5px] font-medium uppercase tracking-[0.28em] text-on-surface-variant/50">
+          Trusted by teams shipping at global scale
         </p>
+        <span className="hidden h-px w-10 bg-on-surface/12 sm:block" />
       </div>
 
-      <div className="space-y-6 md:space-y-8">
+      <div className="space-y-7 md:space-y-9">
         <LogoTrack logos={ROW_ONE} />
         <LogoTrack logos={ROW_TWO} reverse />
       </div>

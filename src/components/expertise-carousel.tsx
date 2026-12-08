@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SpotlightCard } from "./spotlight-card";
+import { SectionHeading } from "./section-heading";
 
 const CARDS = [
   {
@@ -158,26 +158,15 @@ export function ExpertiseCarousel() {
         {/* Content */}
         <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-20">
           {/* Section header */}
-          <div className="max-w-[1440px] mx-auto w-full mb-12 md:mb-16">
-            <motion.div
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.05] bg-black/[0.02] mb-6"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary-container" />
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/70 font-medium">
-                Core Competencies
-              </span>
-            </motion.div>
-            <h2 className="text-3xl md:text-[56px] text-on-surface tracking-[-0.04em] font-bold leading-[1.05]">
-              Expertise &
-              <br />
-              <span className="text-gradient-subtle">Services</span>
-            </h2>
+          <div className="max-w-[1440px] mx-auto w-full">
+            <SectionHeading
+              index="01"
+              eyebrow="Core competencies"
+              title="Expertise &"
+              accent="services"
+              description="Four practices, one integrated team — from first principle to production at scale."
+              className="mb-8 md:mb-10"
+            />
           </div>
 
           {/* Card carousel track */}

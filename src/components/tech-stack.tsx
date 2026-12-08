@@ -1,54 +1,49 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import { SectionHeading } from "./section-heading";
+import { TECH_LOGOS } from "./tech-logos";
 
 const TECH_CATEGORIES = [
   {
     category: "Frontend",
-    icon: "web",
+    note: "Interfaces that feel instant.",
     technologies: [
-      { name: "React", icon: "code" },
-      { name: "Next.js", icon: "framework" },
-      { name: "TypeScript", icon: "data_object" },
-      { name: "Tailwind CSS", icon: "palette" },
-      { name: "Three.js", icon: "3d_rotation" },
-      { name: "Framer Motion", icon: "animation" },
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js",
+      "Framer Motion",
     ],
   },
   {
     category: "Backend",
-    icon: "dns",
-    technologies: [
-      { name: "Node.js", icon: "terminal" },
-      { name: "Python", icon: "psychology" },
-      { name: "Rust", icon: "speed" },
-      { name: "Go", icon: "rocket_launch" },
-      { name: "GraphQL", icon: "hub" },
-      { name: "gRPC", icon: "cable" },
-    ],
+    note: "Services built for load.",
+    technologies: ["Node.js", "Python", "Rust", "Go", "GraphQL", "gRPC"],
   },
   {
     category: "Infrastructure",
-    icon: "cloud",
+    note: "Boring where it counts.",
     technologies: [
-      { name: "AWS", icon: "cloud_queue" },
-      { name: "Kubernetes", icon: "cluster" },
-      { name: "Terraform", icon: "construction" },
-      { name: "Docker", icon: "inventory_2" },
-      { name: "Redis", icon: "bolt" },
-      { name: "PostgreSQL", icon: "database" },
+      "AWS",
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "Redis",
+      "PostgreSQL",
     ],
   },
   {
     category: "AI & Data",
-    icon: "psychology",
+    note: "Intelligence, shipped.",
     technologies: [
-      { name: "PyTorch", icon: "neurology" },
-      { name: "LangChain", icon: "link" },
-      { name: "Spark", icon: "local_fire_department" },
-      { name: "Kafka", icon: "stream" },
-      { name: "Vector DB", icon: "grid_on" },
-      { name: "MLflow", icon: "science" },
+      "PyTorch",
+      "LangChain",
+      "Apache Spark",
+      "Kafka",
+      "Pinecone",
+      "MLflow",
     ],
   },
 ];
@@ -67,84 +62,96 @@ export function TechStack() {
   }, []);
 
   useEffect(() => {
-    cardRefs.current.forEach((card, index) => {
-      if (!card) return;
+    const handlers = cardRefs.current.map((card, index) => {
+      if (!card) return null;
       const handler = (e: MouseEvent) => handleMouseMove(e, index);
       card.addEventListener("mousemove", handler);
+      return { card, handler };
     });
 
     return () => {
-      cardRefs.current.forEach((card, index) => {
-        if (!card) return;
-        const handler = (e: MouseEvent) => handleMouseMove(e, index);
-        card.removeEventListener("mousemove", handler);
+      handlers.forEach((entry) => {
+        if (entry) entry.card.removeEventListener("mousemove", entry.handler);
       });
     };
   }, [handleMouseMove]);
 
   return (
-    <section className="py-24 md:py-36 px-6 md:px-20 relative" id="tech-stack">
-      {/* Background accent */}
-      <div className="absolute top-1/3 right-0 w-[600px] h-[600px] bg-primary/[0.02] blur-[150px] rounded-full pointer-events-none" />
+    <section
+      className="relative px-6 py-24 md:px-20 md:py-36"
+      id="tech-stack"
+    >
+      <div className="pointer-events-none absolute right-0 top-1/3 h-[600px] w-[600px] rounded-full bg-primary/[0.02] blur-[150px]" />
 
-      <div className="max-w-[1440px] mx-auto relative z-10">
-        {/* Section header */}
-        <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <div className="uppercase tracking-[0.2em] text-[10px] text-primary/50 font-medium mb-4">
-              Technology Arsenal
-            </div>
-            <h2 className="text-3xl md:text-5xl text-on-surface tracking-[-0.03em] font-bold leading-[1.1]">
-              Our Tech
-              <br />
-              <span className="text-gradient-subtle">Stack</span>
-            </h2>
-          </div>
-          <p className="text-base text-on-surface-variant/75 max-w-sm font-light leading-relaxed">
-            We leverage the most powerful and battle-tested technologies to build
-            solutions that perform at scale. Every tool is chosen with precision.
-          </p>
-        </div>
+      <div className="relative z-10 mx-auto max-w-[1440px]">
+        <SectionHeading
+          index="04"
+          eyebrow="Technology arsenal"
+          title="Our tech"
+          accent="stack"
+          description="The most powerful, battle-tested technologies available — chosen with precision, assembled for scale."
+        />
 
-        {/* Tech grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TECH_CATEGORIES.map((category, catIndex) => (
             <div
               key={category.category}
-              ref={(el) => { cardRefs.current[catIndex] = el; }}
-              className="tech-card glass-panel rounded-2xl p-6 md:p-8 border border-black/[0.04]"
+              ref={(el) => {
+                cardRefs.current[catIndex] = el;
+              }}
+              className="tech-card glass-panel rounded-2xl border border-black/[0.05] p-6 md:p-7"
             >
-              {/* Category header */}
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[18px] text-primary">
-                    {category.icon}
-                  </span>
+              <div className="mb-5 flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-on-surface">
+                    {category.category}
+                  </h3>
+                  <p className="mt-1.5 text-[11px] font-light leading-snug text-on-surface-variant/55">
+                    {category.note}
+                  </p>
                 </div>
-                <h3 className="text-sm font-semibold text-on-surface tracking-[-0.01em]">
-                  {category.category}
-                </h3>
+                <span className="font-mono text-[9.5px] tracking-[0.1em] text-on-surface-variant/30">
+                  {String(catIndex + 1).padStart(2, "0")}
+                </span>
               </div>
 
-              {/* Technologies list */}
-              <div className="space-y-3">
-                {category.technologies.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-black/[0.03] transition-colors duration-300 group/tech cursor-default"
-                  >
-                    <span className="material-symbols-outlined text-[14px] text-on-surface-variant/55 group-hover/tech:text-primary/60 transition-colors duration-300">
-                      {tech.icon}
-                    </span>
-                    <span className="text-[13px] text-on-surface-variant/75 font-light group-hover/tech:text-on-surface-variant/90 transition-colors duration-300">
-                      {tech.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <ul>
+                {category.technologies.map((name) => {
+                  const logo = TECH_LOGOS[name];
+                  return (
+                    <li
+                      key={name}
+                      className="group/tech flex items-center gap-3 border-t border-black/[0.055] py-2.5"
+                    >
+                      <span className="flex h-5 w-9 shrink-0 items-center">
+                        {logo ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={logo.file}
+                            alt=""
+                            aria-hidden="true"
+                            width={logo.width}
+                            height={logo.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="max-h-4 w-auto max-w-[36px] object-contain object-left opacity-60 grayscale transition-all duration-300 group-hover/tech:opacity-100 group-hover/tech:grayscale-0"
+                          />
+                        ) : null}
+                      </span>
+                      <span className="text-[12.5px] font-light tracking-[-0.005em] text-on-surface-variant/80 transition-colors duration-300 group-hover/tech:text-on-surface">
+                        {name}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           ))}
         </div>
+
+        <p className="mt-8 font-mono text-[9.5px] uppercase tracking-[0.22em] text-on-surface-variant/35">
+          Twenty-four tools · one standard
+        </p>
       </div>
     </section>
   );

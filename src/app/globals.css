@@ -32,6 +32,7 @@
 
   --font-satoshi: "Satoshi", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-editorial: "Instrument Serif", "Times New Roman", serif;
 
   --radius-DEFAULT: 0.125rem;
   --radius-lg: 0.25rem;
@@ -266,6 +267,68 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(135deg, #17150f 0%, #5d5748 100%);
+}
+
+/* ========================================
+   EDITORIAL SERIF ACCENT
+   ======================================== */
+.editorial {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-feature-settings: "liga" 1, "dlig" 0;
+}
+
+.editorial-upright {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* ========================================
+   MARQUEE EDGE MASK
+   ======================================== */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+/* ========================================
+   INK BAND GRID
+   ======================================== */
+.ink-grid {
+  background-image:
+    linear-gradient(rgba(244, 241, 232, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 232, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 0%, transparent 78%);
+}
+
+/* ========================================
+   HERO SCROLL CUE
+   ======================================== */
+@keyframes scrollLine {
+  0% { transform: translateY(-110%); }
+  100% { transform: translateY(320%); }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 .text-shimmer {
@@ -726,7 +789,8 @@
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-float-badge,
-  .animate-rotate-slow {
+  .animate-rotate-slow,
+  .animate-scroll-line {
     animation: none !important;
   }
   .text-shimmer {

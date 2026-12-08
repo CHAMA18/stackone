@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { ScrollReveal } from "./scroll-reveal";
+import { SectionHeading } from "./section-heading";
 
 const TESTIMONIALS = [
   {
@@ -58,16 +59,13 @@ export function Testimonials() {
       <div className="max-w-[1440px] mx-auto relative z-10">
         {/* Section header */}
         <ScrollReveal>
-          <div className="mb-20 text-center">
-            <div className="uppercase tracking-[0.2em] text-[10px] text-primary/50 font-medium mb-4">
-              Client Voices
-            </div>
-            <h2 className="text-3xl md:text-5xl text-on-surface tracking-[-0.03em] font-bold leading-[1.1]">
-              What Our Partners
-              <br />
-              <span className="text-gradient-subtle">Say About Us</span>
-            </h2>
-          </div>
+          <SectionHeading
+            index="05"
+            eyebrow="Client voices"
+            title="What our partners"
+            accent="say"
+            description="The measure of our work is what it lets our partners do next."
+          />
         </ScrollReveal>
 
         {/* Testimonial card */}
