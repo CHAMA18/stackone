@@ -373,7 +373,7 @@ export default function Home() {
 
               {/* Subtitle */}
               <div className="animate-slide-up-fade delay-200">
-                <p className="text-lg md:text-xl text-on-surface-variant/75 max-w-2xl mx-auto font-light leading-relaxed">
+                <p className="text-lg md:text-xl text-on-surface/85 max-w-2xl mx-auto font-light leading-relaxed">
                   We build digital products for the world&apos;s most ambitious
                   brands. Transforming complex challenges into elegant,
                   high-performance solutions through precision engineering and
