@@ -173,16 +173,6 @@ const TEAM_MEMBERS = [
     alt: "Clivate Maiba — Co-Founder/Director",
     skills: ["Distributed Systems", "Cloud Architecture", "AI/ML"],
   },
-  {
-    name: "Sienna Rivers",
-    role: "Design Director",
-    description:
-      "Award-winning designer focused on human-centric interfaces and brand narratives. Former Design Lead at a Fortune 100 company, she brings an uncompromising eye for detail and craft.",
-    num: "03",
-    image: "/images/team-sienna-rivers.png",
-    alt: "Sienna Rivers — Design Director",
-    skills: ["UX Design", "Brand Strategy", "Design Systems"],
-  },
 ];
 
 const FOOTER_LINKS_COLUMNS = [
@@ -649,13 +639,11 @@ export default function Home() {
                   <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.05] bg-black/[0.02] mb-6">
                     <span className="material-symbols-outlined text-[12px] text-primary/50">groups</span>
                     <span className="text-[9px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-medium">
-                      Leadership Team
+                      Our People
                     </span>
                   </div>
                   <h2 className="text-3xl md:text-[56px] text-on-surface tracking-[-0.04em] font-bold leading-[1.05]">
-                    The Minds Behind
-                    <br />
-                    <span className="text-gradient-subtle">the Extraordinary</span>
+                    Leadership <span className="text-gradient-subtle">Team</span>
                   </h2>
                 </div>
                 <p className="text-base text-on-surface-variant/70 max-w-sm font-light leading-relaxed">
@@ -665,7 +653,7 @@ export default function Home() {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
               {TEAM_MEMBERS.map((member, i) => (
                 <ScrollReveal key={member.name} delay={i * 80} direction="up" distance={40}>
                   <SpotlightCard className="p-0">
