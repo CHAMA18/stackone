@@ -27,6 +27,23 @@ if (!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(window.location.hostname)) {
 }
 `;
 
+const SITE_DESCRIPTION =
+  "StackOne Solutions engineers innovative technology solutions — AI, cloud infrastructure, and full-stack software — turning complex challenges into reliable, high-performance systems for the world's most ambitious brands.";
+
+/**
+ * Share card used by LinkedIn, Slack, X and iMessage. Rendered at 1200×630 in
+ * the site's own cream/ink palette so a pasted link shows the brand instead of
+ * a bare URL. Regenerate `public/images/og-cover.png` rather than pointing this
+ * at a different asset, so the metadata keeps a single, sized, verified image.
+ */
+const SHARE_IMAGE = {
+  url: "/images/og-cover.png",
+  width: 1200,
+  height: 630,
+  type: "image/png" as const,
+  alt: "StackOne Solutions — engineering the extraordinary",
+};
+
 export const metadata: Metadata = {
   /**
    * Resolves every relative URL in this metadata (notably the canonical below)
@@ -36,13 +53,27 @@ export const metadata: Metadata = {
    */
   metadataBase: new URL("https://www.thestackone.com"),
   title: "StackOne Solutions | Innovative Technology Solutions",
-  description:
-    "StackOne Solutions engineers innovative technology solutions — AI, cloud infrastructure, and full-stack software — turning complex challenges into reliable, high-performance systems for the world's most ambitious brands.",
+  description: SITE_DESCRIPTION,
   verification: {
     google: "Okjj1Oea4gNMePMQjkhZdWxEDNpWIuxsrzfSnd7H4yE",
   },
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "StackOne Solutions",
+    title: "StackOne Solutions | Innovative Technology Solutions",
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StackOne Solutions | Innovative Technology Solutions",
+    description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE.url],
   },
   keywords: [
     "StackOne",
