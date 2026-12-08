@@ -28,11 +28,21 @@ if (!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(window.location.hostname)) {
 `;
 
 export const metadata: Metadata = {
+  /**
+   * Resolves every relative URL in this metadata (notably the canonical below)
+   * to the one origin that should be indexed. The same page answers on the raw
+   * CloudFront hostname and at /index.html, so the canonical has to be absolute
+   * and hard-coded to `www` rather than derived from the request host.
+   */
+  metadataBase: new URL("https://www.thestackone.com"),
   title: "StackOne Solutions | Innovative Technology Solutions",
   description:
     "StackOne Solutions engineers innovative technology solutions — AI, cloud infrastructure, and full-stack software — turning complex challenges into reliable, high-performance systems for the world's most ambitious brands.",
   verification: {
     google: "Okjj1Oea4gNMePMQjkhZdWxEDNpWIuxsrzfSnd7H4yE",
+  },
+  alternates: {
+    canonical: "/",
   },
   keywords: [
     "StackOne",
