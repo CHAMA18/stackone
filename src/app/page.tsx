@@ -24,7 +24,7 @@ const NAV_LINKS = [
 ];
 
 const STATS = [
-  { value: 200, suffix: "+", label: "Projects Delivered", prefix: "" },
+  { value: 200, suffix: "+", label: "Solutions Delivered", prefix: "" },
   { value: 99.9, suffix: "%", label: "Uptime SLA", prefix: "" },
   { value: 50, suffix: "ms", label: "Avg. Latency", prefix: "" },
   { value: 4.9, suffix: "/5", label: "Client Rating", prefix: "" },
@@ -352,6 +352,18 @@ export default function Home() {
 
           <div className="relative z-10 max-w-[1440px] mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8 md:col-start-3 text-center space-y-10">
+              {/* Positioning */}
+              <div className="animate-slide-up-fade delay-100">
+                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-black/[0.07] bg-surface/60 backdrop-blur-md">
+                  <span className="material-symbols-outlined text-[13px] text-primary/60">
+                    bolt
+                  </span>
+                  <span className="text-[9px] uppercase tracking-[0.24em] text-on-surface-variant/70 font-medium">
+                    Innovative Technology Solutions
+                  </span>
+                </div>
+              </div>
+
               {/* Main headline */}
               <div className="animate-slide-up-fade delay-100">
                 <h1 className="text-[clamp(42px,8.5vw,88px)] leading-[1.02] tracking-[-0.05em] font-bold text-gradient-hero">
@@ -364,10 +376,10 @@ export default function Home() {
               {/* Subtitle */}
               <div className="animate-slide-up-fade delay-200">
                 <p className="text-lg md:text-xl text-on-surface/85 max-w-2xl mx-auto font-light leading-relaxed">
-                  We build digital products for the world&apos;s most ambitious
-                  brands. Transforming complex challenges into elegant,
-                  high-performance solutions through precision engineering and
-                  visionary design.
+                  We design, build, and scale innovative technology solutions —
+                  AI systems, cloud infrastructure, and full-stack software —
+                  that turn complex challenges into elegant, high-performance
+                  platforms for the world&apos;s most ambitious brands.
                 </p>
               </div>
 
@@ -456,8 +468,8 @@ export default function Home() {
                   </h2>
                 </div>
                 <p className="text-base text-on-surface-variant/70 max-w-sm font-light leading-relaxed">
-                  A curated selection of our most ambitious engineering and
-                  design challenges — each pushing the boundaries of what&apos;s possible.
+                  A curated selection of the technology solutions we&apos;ve
+                  engineered — each one pushing the boundaries of what software can do.
                 </p>
               </div>
             </ScrollReveal>
@@ -563,8 +575,8 @@ export default function Home() {
                   </h2>
                 </div>
                 <p className="text-base text-on-surface-variant/70 max-w-sm font-light leading-relaxed">
-                  A rigorous, multi-disciplinary methodology ensuring
-                  excellence from concept to deployment — battle-tested across 200+ projects.
+                  A rigorous, multi-disciplinary methodology for delivering
+                  technology solutions — battle-tested across 200+ production builds.
                 </p>
               </div>
             </ScrollReveal>
@@ -749,8 +761,9 @@ export default function Home() {
                     Let&apos;s build the future.
                   </TextReveal>
                   <p className="text-lg md:text-xl text-on-surface-variant/70 max-w-xl mx-auto mb-14 font-light leading-relaxed">
-                    Partner with StackOne Solutions to engineer your next extraordinary
-                    digital product. From concept to scale, we deliver excellence.
+                    Partner with StackOne Solutions to engineer your next
+                    technology solution — from architecture and AI integration to
+                    cloud deployment and scale.
                   </p>
                   <a
                     className="relative z-10 inline-flex items-center justify-center btn-primary text-on-primary px-16 py-5 rounded-xl hover:scale-[1.02] transition-all duration-400 uppercase tracking-[0.2em] text-[12px] font-bold shadow-xl shadow-primary/15"
@@ -784,8 +797,9 @@ export default function Home() {
                 StackOne Solutions
               </div>
               <p className="text-[13px] text-on-surface-variant/55 font-light leading-relaxed max-w-xs mb-6">
-                Engineering the extraordinary. We build digital products for the
-                world&apos;s most ambitious brands.
+                Innovative technology solutions, engineered end to end — AI, cloud
+                infrastructure, and full-stack software for the world&apos;s most
+                ambitious brands.
               </p>
               <div className="flex gap-3">
                 {[
