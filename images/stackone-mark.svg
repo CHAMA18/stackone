@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="StackOne Solutions">
+  <title>StackOne Solutions</title>
+  <rect width="96" height="96" rx="22" fill="#F4F4F1"/>
+  <rect x="0.5" y="0.5" width="95" height="95" rx="21.5" fill="none" stroke="#E6E6E0"/>
+
+  <!-- bottom layer -->
+  <g>
+    <polygon points="48,47 74,58 48,69 22,58" fill="#111111"/>
+    <polygon points="22,57.4 48,68.4 48,75 22,64" fill="#000000"/>
+    <polygon points="48,68.4 74,57.4 74,64 48,75" fill="#000000"/>
+  </g>
+
+  <!-- middle layer -->
+  <g>
+    <polygon points="48,34 74,45 48,56 22,45" fill="#FFFFFF"/>
+    <polygon points="22,44.4 48,55.4 48,62 22,51" fill="#E9E9E4"/>
+    <polygon points="48,55.4 74,44.4 74,51 48,62" fill="#DEDED8"/>
+  </g>
+
+  <!-- top layer -->
+  <g>
+    <polygon points="48,21 74,32 48,43 22,32" fill="#D8D8D3"/>
+    <polygon points="22,31.4 48,42.4 48,49 22,38" fill="#C6C6C0"/>
+    <polygon points="48,42.4 74,31.4 74,38 48,49" fill="#BABAB4"/>
+  </g>
+</svg>
