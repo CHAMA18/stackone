@@ -28,7 +28,84 @@ if (!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(window.location.hostname)) {
 `;
 
 const SITE_DESCRIPTION =
-  "StackOne Solutions engineers innovative technology solutions — AI, cloud infrastructure, and full-stack software — turning complex challenges into reliable, high-performance systems for the world's most ambitious brands.";
+  "StackOne Solutions engineers AI, cloud infrastructure and full-stack software — turning complex challenges into reliable, high-performance systems.";
+
+/**
+ * Search-result icons. Google shows a site's logo in results only when it can
+ * fetch a square icon that is a multiple of 48 px, so the set below ships exact
+ * 48/96/144/192/512 px PNGs plus a multi-size `favicon.ico`. The files live in
+ * `public/` and are declared here instead of using the `src/app/icon.*` file
+ * convention, which emitted a single 512 px icon and a 16/32 px `.ico`.
+ */
+const ICONS = {
+  icon: [
+    { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+    { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
+    { url: "/icons/icon-144.png", sizes: "144x144", type: "image/png" },
+    { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    { url: "/icons/icon.svg", sizes: "any", type: "image/svg+xml" },
+  ],
+  shortcut: "/favicon.ico",
+  apple: [
+    {
+      url: "/icons/apple-touch-icon.png",
+      sizes: "180x180",
+      type: "image/png",
+    },
+  ],
+};
+
+/**
+ * Organization + WebSite structured data. This is what lets Google attach the
+ * brand name, logo and description to the result instead of guessing, and it
+ * separates this company from the unrelated StackOne AI gateway product.
+ */
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.thestackone.com/#organization",
+      name: "StackOne Solutions",
+      url: "https://www.thestackone.com/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.thestackone.com/icons/icon-512.png",
+        width: 512,
+        height: 512,
+      },
+      image: "https://www.thestackone.com/images/og-cover.png",
+      description: SITE_DESCRIPTION,
+      email: "hello@thestackone.com",
+      founder: { "@type": "Person", name: "Chungu Chipimo Chama" },
+      areaServed: ["Nairobi", "London", "Worldwide"],
+      knowsAbout: [
+        "Software engineering",
+        "Artificial intelligence",
+        "Cloud infrastructure",
+        "Full-stack development",
+        "Product strategy",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: "hello@thestackone.com",
+          availableLanguage: ["en"],
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.thestackone.com/#website",
+      url: "https://www.thestackone.com/",
+      name: "StackOne Solutions",
+      inLanguage: "en",
+      publisher: { "@id": "https://www.thestackone.com/#organization" },
+    },
+  ],
+};
 
 /**
  * Share card used by LinkedIn, Slack, X and iMessage. Rendered at 1200×630 in
@@ -54,6 +131,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.thestackone.com"),
   title: "StackOne Solutions | Innovative Technology Solutions",
   description: SITE_DESCRIPTION,
+  applicationName: "StackOne Solutions",
+  authors: [{ name: "StackOne Solutions", url: "https://www.thestackone.com/" }],
+  creator: "StackOne Solutions",
+  publisher: "StackOne Solutions",
+  icons: ICONS,
   verification: {
     google: "Okjj1Oea4gNMePMQjkhZdWxEDNpWIuxsrzfSnd7H4yE",
   },
@@ -97,6 +179,10 @@ export default function RootLayout({
       <head>
         {/* PostHog */}
         <script dangerouslySetInnerHTML={{ __html: POSTHOG_SNIPPET }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap"
           rel="stylesheet"
